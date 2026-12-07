@@ -1,424 +1,393 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id" data-theme="light" data-accent="mono">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0d0c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mori — Universal Media Downloader</title>
+  <meta name="theme-color" content="#f7f5ef" />
+  <title>Mori v4.8.0 — Save anything, from anywhere.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg: #f7f5ef;
+      --surface: #fdfcf9;
+      --surface-2: #efece4;
+      --text: #141311;
+      --muted: #6e6b63;
+      --border: #141311;
+      --border-soft: #d6d2c7;
+      --accent: #141311;
+      --accent-fg: #fdfcf9;
+      --accent-soft: #eae6dc;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141311;
+      --surface: #1c1b18;
+      --surface-2: #25231f;
+      --text: #f4f1ea;
+      --muted: #9a958b;
+      --border: #3d3a33;
+      --border-soft: #2c2a24;
+      --accent: #f4f1ea;
+      --accent-fg: #141311;
+      --accent-soft: #282621;
+    }
+
+    /* 8 Material You Color Palettes */
+    [data-accent="emerald"] { --accent: #1b6b46; --accent-fg: #ffffff; --accent-soft: #dff2e8; }
+    [data-theme="dark"][data-accent="emerald"] { --accent: #7ed4a8; --accent-fg: #082919; --accent-soft: #173325; }
+
+    [data-accent="sage"] { --accent: #3d6346; --accent-fg: #ffffff; --accent-soft: #e3efe6; }
+    [data-theme="dark"][data-accent="sage"] { --accent: #9cc9a7; --accent-fg: #102616; --accent-soft: #1d2e21; }
+
+    [data-accent="maroon"] { --accent: #822638; --accent-fg: #ffffff; --accent-soft: #f7e1e5; }
+    [data-theme="dark"][data-accent="maroon"] { --accent: #f09aa9; --accent-fg: #330b13; --accent-soft: #381920; }
+
+    [data-accent="violet"] { --accent: #4c3b8c; --accent-fg: #ffffff; --accent-soft: #eae6fa; }
+    [data-theme="dark"][data-accent="violet"] { --accent: #bfb3f5; --accent-fg: #1b1240; --accent-soft: #261f42; }
+
+    [data-accent="cobalt"] { --accent: #1e568f; --accent-fg: #ffffff; --accent-soft: #e0eefc; }
+    [data-theme="dark"][data-accent="cobalt"] { --accent: #8ec2f7; --accent-fg: #09213b; --accent-soft: #162b42; }
+
+    [data-accent="amber"] { --accent: #8c4f19; --accent-fg: #ffffff; --accent-soft: #faebd9; }
+    [data-theme="dark"][data-accent="amber"] { --accent: #f5b982; --accent-fg: #361b04; --accent-soft: #3b2410; }
+
+    [data-accent="slate"] { --accent: #36495c; --accent-fg: #ffffff; --accent-soft: #e4ebf2; }
+    [data-theme="dark"][data-accent="slate"] { --accent: #a5bdd4; --accent-fg: #111d29; --accent-soft: #1e2933; }
+
     body {
-      background-color: #0d0d0c;
-      color: #f4f1ea;
+      background-color: var(--bg);
+      color: var(--text);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
     }
+
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .glass-card {
-      background: linear-gradient(180deg, #191816 0%, #141311 100%);
-      border: 1px solid #292723;
-      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+    .mori-card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
-    .accent-btn {
-      background: linear-gradient(135deg, #a7e8b2 0%, #7ec98b 100%);
-      color: #07210e;
+    .mori-card-soft {
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
     }
-    .accent-btn:active { transform: scale(0.98); }
-    .tab-active {
-      background-color: #262420;
-      color: #a7e8b2;
-      border-color: #3a3731;
+    .mori-accent-bg {
+      background-color: var(--accent);
+      color: var(--accent-fg);
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .mori-accent-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent);
     }
-    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+    .mori-muted { color: var(--muted); }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop { animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface-2) 25%, var(--border-soft) 50%, var(--surface-2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center pb-24 px-4 pt-5 selection:bg-emerald-500/30">
+<body class="min-h-screen flex flex-col items-center pb-28 px-4 pt-4">
 
-  <div class="w-full max-w-md space-y-5">
-    <!-- Top Header -->
-    <header class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-[#1c1b18] border border-stone-800 flex items-center justify-center shadow-inner">
-          <i data-lucide="arrow-down-to-line" class="w-5 h-5 text-[#9cd6a6]"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-xl font-extrabold tracking-tight text-stone-100">Mori</h1>
-            <span class="mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-800/60 text-emerald-300 font-semibold">v5.0 PRO</span>
-          </div>
-          <p class="text-[11px] text-stone-400">Fast • No Watermark • Direct Save</p>
-        </div>
+  <div class="w-full max-w-md space-y-4">
+    <!-- Top Header Bar -->
+    <header class="flex items-center justify-between pt-1">
+      <button onclick="toggleModal('appearanceModal')" aria-label="Appearance" class="w-10 h-10 rounded-xl mori-card-soft flex items-center justify-center active:scale-95 transition">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <span class="mono text-[10px] font-semibold px-2 py-0.5 rounded-md mori-accent-soft">v4.8.0</span>
       </div>
 
-      <button onclick="clearAll()" title="Reset" class="p-2.5 rounded-2xl bg-[#191816] border border-stone-800/80 text-stone-400 hover:text-stone-200 active:scale-95 transition">
-        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+      <button onclick="toggleModal('historyModal')" aria-label="History" class="relative w-10 h-10 rounded-xl mori-card-soft flex items-center justify-center active:scale-95 transition">
+        <i data-lucide="history" class="w-4 h-4"></i>
+        <span id="historyDot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full mori-accent-bg"></span>
       </button>
     </header>
 
-    <!-- Supported Platforms Pill Bar -->
-    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-      <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#191816] border border-stone-800 text-stone-300 flex items-center gap-1.5 shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> TikTok HD
-      </span>
-      <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#191816] border border-stone-800 text-stone-400 shrink-0">Instagram</span>
-      <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#191816] border border-stone-800 text-stone-400 shrink-0">YouTube</span>
-      <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#191816] border border-stone-800 text-stone-400 shrink-0">X / Twitter</span>
+    <!-- Brand Title -->
+    <div class="pt-1 pb-1">
+      <div class="flex items-center gap-2.5">
+        <!-- Geometric Mori Logo Mark -->
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+          <polygon points="4,8 14,16 4,24" fill="currentColor"/>
+          <polygon points="15,15 26,6 26,13 15,22" fill="currentColor"/>
+          <polygon points="15,23 26,15 26,22 15,30" fill="currentColor" opacity="0.35"/>
+        </svg>
+        <h1 class="text-3xl font-extrabold tracking-tight">Mori</h1>
+        <div id="loadingSpinner" class="hidden ml-1">
+          <i data-lucide="loader-2" class="w-5 h-5 animate-spin mori-muted"></i>
+        </div>
+      </div>
+      <p class="text-xs mori-muted mt-1">Save anything, from anywhere.</p>
     </div>
 
-    <!-- TAB 1: DOWNLOADER VIEW -->
-    <main id="viewDownloader" class="space-y-4">
-      <!-- Input Box Card -->
-      <div class="glass-card rounded-3xl p-4 space-y-3.5">
-        <div class="flex justify-between items-center">
-          <span class="mono text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Paste Media URL</span>
-          <span id="detectedBadge" class="mono text-[11px] text-emerald-400 flex items-center gap-1">
-            <i data-lucide="sparkles" class="w-3 h-3"></i> Ready
+    <!-- SKELETON LOADING CARD -->
+    <div id="skeletonCard" class="hidden mori-card rounded-2xl p-3.5 space-y-3 animate-pop">
+      <div class="w-full h-40 rounded-xl skeleton"></div>
+      <div class="h-5 w-3/4 rounded-lg skeleton"></div>
+      <div class="space-y-2 pt-1">
+        <div class="h-11 w-full rounded-xl skeleton"></div>
+        <div class="h-11 w-full rounded-xl skeleton"></div>
+        <div class="h-11 w-full rounded-xl skeleton"></div>
+      </div>
+    </div>
+
+    <!-- ANALYZED RESULT CARD (Matches 0:12 - 0:24 in video) -->
+    <section id="resultCard" class="hidden mori-card rounded-2xl overflow-hidden animate-pop">
+      <!-- 16:9 Thumbnail Banner -->
+      <div class="relative w-full h-44 bg-stone-900 overflow-hidden">
+        <img id="resCover" src="" alt="Thumbnail" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+
+        <!-- Close Result Button (Top Right) -->
+        <button onclick="resetToHome()" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-sm active:scale-90 transition">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <!-- Platform Badge & Duration (Bottom Overlay) -->
+        <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-semibold">
+          <span id="resPlatformBadge" class="flex items-center gap-1.5 drop-shadow">
+            <i data-lucide="music-2" class="w-3.5 h-3.5"></i> TikTok
           </span>
+          <span id="resDuration" class="mono text-[11px] bg-black/55 px-2 py-0.5 rounded-md backdrop-blur-sm">HD</span>
+        </div>
+      </div>
+
+      <!-- Title & Inline Rename Row -->
+      <div class="p-3.5 space-y-3">
+        <div id="titleDisplayRow" class="flex items-center justify-between gap-2">
+          <p id="resTitleText" class="text-sm font-bold truncate flex-1">Video Title</p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="startRename()" title="Rename before saving" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center active:scale-95 transition">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="copyCaption()" title="Copy title" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center active:scale-95 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
         </div>
 
-        <div class="relative flex items-center bg-[#0d0d0c] border border-stone-800 focus-within:border-emerald-500/50 rounded-2xl px-3.5 py-2.5 gap-2 transition">
-          <i data-lucide="link-2" class="w-4 h-4 text-stone-500 shrink-0"></i>
-          <input
-            id="urlInput"
-            type="url"
-            oninput="detectPlatform(this.value)"
-            placeholder="Tempel tautan video di sini..."
-            class="bg-transparent w-full text-sm text-stone-100 placeholder:text-stone-600 focus:outline-none"
-          />
-          <button id="clearInputBtn" onclick="clearInput()" class="hidden text-stone-500 hover:text-stone-300 p-1">
+        <!-- Inline Rename Edit Mode -->
+        <div id="titleEditRow" class="hidden flex items-center gap-1.5">
+          <input id="renameInput" type="text" class="flex-1 text-sm font-semibold px-2.5 py-1.5 rounded-lg mori-card bg-transparent focus:outline-none" />
+          <button onclick="confirmRename()" class="w-8 h-8 rounded-lg mori-accent-bg flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-4 h-4"></i>
+          </button>
+          <button onclick="cancelRename()" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center shrink-0">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
-          <button onclick="pasteLink()" class="text-xs bg-stone-800/90 hover:bg-stone-700 text-stone-200 px-3 py-1.5 rounded-xl font-semibold shrink-0 transition">
-            Paste
-          </button>
         </div>
 
-        <button id="analyzeBtn" onclick="analyzeMedia()" class="accent-btn w-full py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/30 transition">
-          <i data-lucide="search" class="w-4 h-4"></i>
-          <span>Analyze Link</span>
+        <!-- Format Rows -->
+        <div class="space-y-2 pt-0.5">
+          <!-- Row 1: 1080p No Watermark -->
+          <button onclick="startDownload('hd')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft hover:opacity-90 flex items-center justify-between active:scale-[0.99] transition">
+            <span class="text-xs font-semibold">Video · No watermark</span>
+            <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">1080p</span>
+          </button>
+
+          <!-- Row 2: 720p Standard -->
+          <button onclick="startDownload('sd')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft hover:opacity-90 flex items-center justify-between active:scale-[0.99] transition">
+            <span class="text-xs font-semibold">Video</span>
+            <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">720p</span>
+          </button>
+
+          <!-- Row 3: Audio MP3 -->
+          <button onclick="startDownload('audio')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft hover:opacity-90 flex items-center justify-between active:scale-[0.99] transition">
+            <span class="text-xs font-semibold">Audio</span>
+            <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">MP3</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDIA LINK INPUT BOX -->
+    <section class="space-y-1.5">
+      <label class="text-[11px] font-semibold mori-muted block">Media link</label>
+      <div class="mori-card rounded-xl px-3 py-2.5 flex items-center gap-2">
+        <input
+          id="urlInput"
+          type="url"
+          oninput="onInputChange(this.value)"
+          placeholder="Paste link here..."
+          class="bg-transparent w-full text-sm focus:outline-none"
+        />
+        <button id="pasteInlineBtn" onclick="pasteFromClipboard()" title="Paste" class="p-1.5 rounded-lg mori-muted hover:opacity-80 shrink-0">
+          <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+        </button>
+        <button id="clearInlineBtn" onclick="resetToHome()" title="Clear" class="hidden p-1.5 rounded-lg mori-muted hover:opacity-80 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+      <p id="errorBanner" class="hidden text-xs text-rose-500 font-medium pt-1"></p>
+    </section>
 
-      <!-- Loading / Error Alert -->
-      <div id="statusBox" class="hidden glass-card rounded-2xl p-3.5 text-xs text-center text-amber-300 border-amber-900/50 animate-fade-up"></div>
-
-      <!-- Result Card -->
-      <div id="resultCard" class="hidden glass-card rounded-3xl p-4 space-y-4 animate-fade-up">
-        <!-- Media Preview Header -->
-        <div class="flex gap-3.5 items-center">
-          <div class="relative w-16 h-22 rounded-2xl overflow-hidden bg-stone-900 border border-stone-800 shrink-0">
-            <img id="thumbImg" src="" alt="Cover" class="w-full h-24 object-cover hidden" />
-            <div id="thumbFallback" class="w-full h-24 flex items-center justify-center text-stone-600">
-              <i data-lucide="film" class="w-6 h-6"></i>
-            </div>
-          </div>
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex items-center gap-1.5">
-              <span id="resPlatform" class="mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-950 text-emerald-300 font-bold">TIKTOK</span>
-              <span class="mono text-[10px] text-stone-500">NO WATERMARK</span>
-            </div>
-            <p id="resTitle" class="text-sm font-bold text-stone-100 line-clamp-2 leading-snug">Judul Video</p>
-            <p id="resAuthor" class="text-xs text-stone-400 truncate">@creator</p>
-          </div>
-        </div>
-
-        <!-- Custom Filename Input -->
-        <div class="bg-[#0d0d0c] border border-stone-800/90 rounded-2xl p-3 space-y-1.5">
-          <div class="flex justify-between items-center">
-            <label class="text-[11px] text-stone-400 font-medium flex items-center gap-1">
-              <i data-lucide="file-edit" class="w-3 h-3 text-stone-500"></i> Nama File Simpan
-            </label>
-            <span class="mono text-[10px] text-stone-500">.mp4 / .mp3</span>
-          </div>
-          <input
-            id="fileNameInput"
-            type="text"
-            class="w-full bg-transparent text-xs text-stone-100 font-medium focus:outline-none border-b border-stone-800 focus:border-emerald-500/50 pb-1"
-          />
-        </div>
-
-        <!-- Download Formats List -->
-        <div class="space-y-2">
-          <p class="mono text-[10px] uppercase tracking-wider text-stone-500 font-semibold px-1">Pilih Kualitas & Format</p>
-
-          <!-- HD Video -->
-          <button onclick="triggerDirectDownload('hd')" class="accent-btn w-full p-3.5 rounded-2xl flex items-center justify-between transition">
-            <div class="flex items-center gap-3 text-left">
-              <div class="w-8 h-8 rounded-xl bg-black/15 flex items-center justify-center">
-                <i data-lucide="video" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <p class="text-xs font-extrabold">Video HD (1080p)</p>
-                <p class="text-[10px] opacity-80 font-medium">Kualitas terbaik • Tanpa watermark</p>
-              </div>
-            </div>
-            <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-lg bg-black/15">MP4</span>
-          </button>
-
-          <!-- SD Video -->
-          <button id="sdRowBtn" onclick="triggerDirectDownload('sd')" class="w-full p-3 rounded-2xl bg-[#1f1e1b] hover:bg-[#272521] border border-stone-800 flex items-center justify-between transition">
-            <div class="flex items-center gap-3 text-left">
-              <div class="w-8 h-8 rounded-xl bg-stone-800 flex items-center justify-center text-stone-300">
-                <i data-lucide="smartphone" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <p class="text-xs font-semibold text-stone-200">Video Standard (Hemat Kuota)</p>
-                <p class="text-[10px] text-stone-400">Ukuran lebih ringan • Tanpa watermark</p>
-              </div>
-            </div>
-            <span class="mono text-[10px] text-stone-300 px-2 py-1 rounded-lg bg-stone-800">SD</span>
-          </button>
-
-          <!-- Audio MP3 -->
-          <button onclick="triggerDirectDownload('audio')" class="w-full p-3 rounded-2xl bg-[#1f1e1b] hover:bg-[#272521] border border-stone-800 flex items-center justify-between transition">
-            <div class="flex items-center gap-3 text-left">
-              <div class="w-8 h-8 rounded-xl bg-stone-800 flex items-center justify-center text-emerald-400">
-                <i data-lucide="music" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <p class="text-xs font-semibold text-stone-200">Ekstrak Audio Original</p>
-                <p class="text-[10px] text-stone-400">Suara jernih • Siap pakai</p>
-              </div>
-            </div>
-            <span class="mono text-[10px] text-emerald-300 px-2 py-1 rounded-lg bg-emerald-950/70">MP3</span>
-          </button>
-        </div>
-
-        <p id="dlProgressNote" class="hidden text-center text-[11px] text-emerald-400 font-medium pt-1">
-          ⏳ Menyiapkan unduhan langsung ke HP...
-        </p>
+    <!-- 18 SUPPORTED PLATFORMS GRID (2 Columns, Matches 0:05 & 0:36) -->
+    <section id="platformsSection" class="space-y-2 pt-1">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-semibold mori-muted">Supported platforms</span>
+        <span class="mono text-[10px] mori-muted">18 platforms</span>
       </div>
-    </main>
-
-    <!-- TAB 2: HISTORY VIEW -->
-    <section id="viewHistory" class="hidden space-y-3 animate-fade-up">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-sm font-bold text-stone-200">Riwayat Download</h2>
-        <button onclick="clearHistory()" class="text-[11px] text-rose-400 hover:underline">Hapus Semua</button>
-      </div>
-      <div id="historyList" class="space-y-2.5"></div>
+      <div id="platformsGrid" class="grid grid-cols-2 gap-2"></div>
     </section>
   </div>
 
-  <!-- Bottom Floating Navigation Bar -->
-  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md glass-card rounded-2xl p-1.5 flex gap-1.5 z-50">
-    <button id="navDownloader" onclick="switchTab('downloader')" class="tab-active flex-1 py-2.5 rounded-xl border border-transparent text-xs font-bold flex items-center justify-center gap-2 transition">
-      <i data-lucide="download-cloud" class="w-4 h-4"></i>
-      <span>Downloader</span>
+  <!-- FLOATING TOAST NOTIFICATION -->
+  <div id="toastBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md mori-accent-bg rounded-xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5 z-40 animate-pop">
+    <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+    <div class="min-w-0 flex-1">
+      <p id="toastSub" class="text-[10px] opacity-80 leading-tight">Title updated</p>
+      <p id="toastMain" class="text-xs font-bold truncate">Golden hour drive.mp4</p>
+    </div>
+  </div>
+
+  <!-- ACTIVE DOWNLOADS DRAWER (Matches 0:27 in video) -->
+  <div id="downloadsDrawer" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md mori-card rounded-2xl p-3.5 shadow-2xl z-40 space-y-2.5 animate-pop">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="cloud-download" class="w-4 h-4"></i>
+        <span class="text-xs font-bold">Downloads</span>
+        <span id="activeCountPill" class="mono text-[10px] px-2 py-0.5 rounded-full mori-accent-soft font-semibold">0 active</span>
+      </div>
+      <button onclick="toggleDownloadsDrawer(false)" class="p-1 mori-muted">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="downloadsQueueList" class="space-y-2 max-h-48 overflow-y-auto">
+      <p class="text-xs mori-muted text-center py-3">Belum ada unduhan aktif.</p>
+    </div>
+  </div>
+
+  <!-- ONE-THUMB BOTTOM NAVIGATION BAR (Matches 0:05 - 0:27) -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md flex items-center justify-between gap-3 z-50">
+    <!-- Left Grid / Downloads Queue Button -->
+    <button onclick="toggleDownloadsDrawer()" class="relative w-12 h-12 rounded-xl mori-card flex items-center justify-center shadow-lg active:scale-95 transition">
+      <i data-lucide="layout-grid" class="w-5 h-5"></i>
+      <span id="queueDot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
     </button>
-    <button id="navHistory" onclick="switchTab('history')" class="flex-1 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-stone-400 flex items-center justify-center gap-2 transition">
-      <i data-lucide="history" class="w-4 h-4"></i>
-      <span>History</span>
-      <span id="historyBadge" class="hidden mono text-[10px] px-1.5 py-0.2 rounded-full bg-stone-800 text-stone-300">0</span>
-    </button>
-  </nav>
+
+    <!-- Center Pill Status (Shows "Downloading..." when active) -->
+    <div id="centerStatusPill" class="hidden px-4 py-2.5 rounded-xl mori-accent-bg text-xs font-bold shadow-lg animate-pop">
+      Downloading...
+    </div>
+
+    <!-- Right Primary Action Stack -->
+    <div class="flex items-center gap-2">
+      <button onclick="pasteAndAnalyze()" title="Paste & Analyze" class="w-12 h-12 rounded-xl mori-card flex items-center justify-center shadow-lg active:scale-95 transition">
+        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+      </button>
+      <button id="mainActionBtn" onclick="analyzeLink()" class="w-12 h-12 rounded-xl mori-accent-bg flex items-center justify-center shadow-lg active:scale-95 transition">
+        <i id="mainActionIcon" data-lucide="arrow-down-to-line" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: APPEARANCE & 8 MATERIAL YOU PALETTES (Matches 0:40 - 0:48) -->
+  <div id="appearanceModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-end justify-center p-4">
+    <div class="w-full max-w-md mori-card rounded-3xl p-5 space-y-5 animate-pop">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-semibold mori-muted">Appearance</span>
+          <h3 class="text-lg font-extrabold">8 color palettes, Material You style.</h3>
+        </div>
+        <button onclick="toggleModal('appearanceModal')" class="w-8 h-8 rounded-full mori-card-soft flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 8 Color Circles -->
+      <div class="flex items-center justify-between gap-2 py-1">
+        <button onclick="setAccent('mono')" class="w-8 h-8 rounded-full border-2 border-stone-400 bg-[#141311] active:scale-90 transition" title="Monochrome"></button>
+        <button onclick="setAccent('emerald')" class="w-8 h-8 rounded-full bg-[#1b6b46] active:scale-90 transition" title="Emerald"></button>
+        <button onclick="setAccent('sage')" class="w-8 h-8 rounded-full bg-[#527a5b] active:scale-90 transition" title="Sage"></button>
+        <button onclick="setAccent('maroon')" class="w-8 h-8 rounded-full bg-[#822638] active:scale-90 transition" title="Maroon"></button>
+        <button onclick="setAccent('violet')" class="w-8 h-8 rounded-full bg-[#4c3b8c] active:scale-90 transition" title="Violet"></button>
+        <button onclick="setAccent('cobalt')" class="w-8 h-8 rounded-full bg-[#1e568f] active:scale-90 transition" title="Cobalt"></button>
+        <button onclick="setAccent('amber')" class="w-8 h-8 rounded-full bg-[#a86222] active:scale-90 transition" title="Amber"></button>
+        <button onclick="setAccent('slate')" class="w-8 h-8 rounded-full bg-[#475d73] active:scale-90 transition" title="Slate"></button>
+      </div>
+
+      <!-- Light / Dark Mode Switcher -->
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button id="btnLight" onclick="setTheme('light')" class="flex-1 py-2.5 rounded-full mori-accent-bg text-xs font-bold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="sun" class="w-3.5 h-3.5"></i> Light
+        </button>
+        <button id="btnDark" onclick="setTheme('dark')" class="flex-1 py-2.5 rounded-full mori-card-soft text-xs font-bold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="moon" class="w-3.5 h-3.5"></i> Dark
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: HISTORY LIST -->
+  <div id="historyModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-end justify-center p-4">
+    <div class="w-full max-w-md mori-card rounded-3xl p-5 space-y-4 max-h-[80vh] flex flex-col animate-pop">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">History</h3>
+          <p class="text-[11px] mori-muted">Tap item untuk memuat ulang link</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearHistory()" class="text-xs font-semibold text-rose-500 px-2 py-1">Clear</button>
+          <button onclick="toggleModal('historyModal')" class="w-8 h-8 rounded-full mori-card-soft flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="historyContainer" class="space-y-2 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
 
   <script>
-    lucide.createIcons();
+    const PLATFORMS = [
+      { name: 'TikTok', icon: 'music-2' },
+      { name: 'Instagram', icon: 'instagram' },
+      { name: 'YouTube', icon: 'youtube' },
+      { name: 'Twitter', icon: 'twitter' },
+      { name: 'Spotify', icon: 'disc' },
+      { name: 'Bilibili', icon: 'tv' },
+      { name: 'Douyin', icon: 'video' },
+      { name: 'RedNote', icon: 'book-open' },
+      { name: 'Threads', icon: 'at-sign' },
+      { name: 'Pinterest', icon: 'pin' },
+      { name: 'Apple Music', icon: 'music' },
+      { name: 'Facebook', icon: 'facebook' },
+      { name: 'Bandcamp', icon: 'radio' },
+      { name: 'Pixiv', icon: 'image' },
+      { name: 'Reddit', icon: 'message-square' },
+      { name: 'TeraBox', icon: 'hard-drive' },
+      { name: 'SoundCloud', icon: 'cloud', isNew: true },
+      { name: 'Weibo', icon: 'globe', isNew: true }
+    ];
+
     let currentMedia = null;
+    let customFileName = '';
+    let downloadQueue = [];
 
-    function detectPlatform(val) {
-      const badge = document.getElementById('detectedBadge');
-      const clearBtn = document.getElementById('clearInputBtn');
-      clearBtn.classList.toggle('hidden', !val.trim());
-
-      if (val.includes('tiktok.com')) badge.innerHTML = '● TikTok Detected';
-      else if (val.includes('instagram.com')) badge.innerHTML = '● Instagram Detected';
-      else if (val.includes('youtu')) badge.innerHTML = '● YouTube Detected';
-      else if (val.includes('x.com') || val.includes('twitter.com')) badge.innerHTML = '● X Detected';
-      else badge.innerHTML = '✦ Ready';
-    }
-
-    async function pasteLink() {
-      try {
-        const text = await navigator.clipboard.readText();
-        const input = document.getElementById('urlInput');
-        input.value = text;
-        detectPlatform(text);
-      } catch (e) {
-        alert('Tempel manual tautannya di kotak link.');
-      }
-    }
-
-    function clearInput() {
-      const input = document.getElementById('urlInput');
-      input.value = '';
-      detectPlatform('');
-      input.focus();
-    }
-
-    function clearAll() {
-      clearInput();
-      document.getElementById('resultCard').classList.add('hidden');
-      document.getElementById('statusBox').classList.add('hidden');
-      currentMedia = null;
-    }
-
-    async function analyzeMedia() {
-      const url = document.getElementById('urlInput').value.trim();
-      const btn = document.getElementById('analyzeBtn');
-      const statusBox = document.getElementById('statusBox');
-      const resultCard = document.getElementById('resultCard');
-
-      if (!url) return alert('Tempel link videonya terlebih dahulu!');
-
-      btn.disabled = true;
-      btn.innerHTML = '<span class="animate-pulse">Memproses tautan...</span>';
-      statusBox.classList.add('hidden');
-      resultCard.classList.add('hidden');
-
-      try {
-        const response = await fetch(`/api/download?url=${encodeURIComponent(url)}`);
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(data.error || 'Video tidak ditemukan atau akun bersifat privat.');
-        }
-
-        currentMedia = { ...data, sourceUrl: url };
-
-        document.getElementById('resPlatform').textContent = data.platform || 'MEDIA';
-        document.getElementById('resTitle').textContent = data.title || 'Downloaded Video';
-        document.getElementById('resAuthor').textContent = data.author || '@creator';
-
-        const cleanName = (data.title || 'mori_video')
-          .replace(/[^a-zA-Z0-9 _-]/g, '')
-          .trim()
-          .slice(0, 45) || 'mori_video';
-        document.getElementById('fileNameInput').value = cleanName;
-
-        const thumb = document.getElementById('thumbImg');
-        const fallback = document.getElementById('thumbFallback');
-        if (data.cover) {
-          thumb.src = data.cover;
-          thumb.classList.remove('hidden');
-          fallback.classList.add('hidden');
-        } else {
-          thumb.classList.add('hidden');
-          fallback.classList.remove('hidden');
-        }
-
-        document.getElementById('sdRowBtn').classList.toggle('hidden', !data.sdUrl || data.sdUrl === data.hdUrl);
-        resultCard.classList.remove('hidden');
-        saveToHistory(currentMedia);
-      } catch (err) {
-        statusBox.textContent = '⚠️ ' + err.message;
-        statusBox.classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i data-lucide="search" class="w-4 h-4"></i><span>Analyze Link</span>';
-        lucide.createIcons();
-      }
-    }
-
-    async function triggerDirectDownload(type) {
-      if (!currentMedia) return;
-      const note = document.getElementById('dlProgressNote');
-      const baseName = document.getElementById('fileNameInput').value.trim() || 'mori_media';
-      const targetUrl = type === 'audio'
-        ? (currentMedia.audioUrl || currentMedia.hdUrl)
-        : type === 'sd'
-          ? (currentMedia.sdUrl || currentMedia.hdUrl)
-          : currentMedia.hdUrl;
-      const ext = type === 'audio' ? 'mp3' : 'mp4';
-
-      note.classList.remove('hidden');
-      note.textContent = `⏳ Mengunduh ${baseName}.${ext}...`;
-
-      try {
-        const res = await fetch(targetUrl);
-        const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = `${baseName}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-        note.textContent = `✅ Selesai! Tersimpan sebagai ${baseName}.${ext}`;
-      } catch (e) {
-        window.open(targetUrl, '_blank');
-        note.textContent = '↗️ Dibuka di tab baru untuk menyimpan.';
-      }
-    }
-
-    function saveToHistory(item) {
-      const list = JSON.parse(localStorage.getItem('mori_history') || '[]');
-      const filtered = list.filter(x => x.sourceUrl !== item.sourceUrl);
-      filtered.unshift({
-        title: item.title,
-        author: item.author,
-        platform: item.platform,
-        cover: item.cover,
-        sourceUrl: item.sourceUrl,
-        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
-      });
-      localStorage.setItem('mori_history', JSON.stringify(filtered.slice(0, 20)));
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const list = JSON.parse(localStorage.getItem('mori_history') || '[]');
-      const container = document.getElementById('historyList');
-      const badge = document.getElementById('historyBadge');
-
-      badge.textContent = list.length;
-      badge.classList.toggle('hidden', list.length === 0);
-
-      if (list.length === 0) {
-        container.innerHTML = '<div class="glass-card rounded-2xl p-6 text-center text-xs text-stone-500">Belum ada riwayat unduhan.</div>';
-        return;
-      }
-
-      container.innerHTML = list.map(item => `
-        <div onclick="reAnalyze('${item.sourceUrl}')" class="glass-card rounded-2xl p-3 flex items-center gap-3 cursor-pointer active:scale-[0.99] transition">
-          <img src="${item.cover || ''}" onerror="this.style.display='none'" class="w-11 h-14 rounded-xl object-cover bg-stone-800 shrink-0" />
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between">
-              <span class="mono text-[10px] text-emerald-400 font-bold">${item.platform}</span>
-              <span class="mono text-[10px] text-stone-500">${item.time}</span>
-            </div>
-            <p class="text-xs font-semibold text-stone-200 truncate mt-0.5">${item.title}</p>
-            <p class="text-[11px] text-stone-400 truncate">${item.author}</p>
+    function renderPlatforms() {
+      const grid = document.getElementById('platformsGrid');
+      grid.innerHTML = PLATFORMS.map(p => `
+        <div class="mori-card-soft rounded-xl px-3 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="${p.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="text-xs font-semibold truncate">${p.name}</span>
           </div>
-        </div>
-      `).join('');
-    }
-
-    function reAnalyze(url) {
-      switchTab('downloader');
-      document.getElementById('urlInput').value = url;
-      detectPlatform(url);
-      analyzeMedia();
-    }
-
-    function clearHistory() {
-      localStorage.removeItem('mori_history');
-      renderHistory();
-    }
-
-    function switchTab(tab) {
-      const isDl = tab === 'downloader';
-      document.getElementById('viewDownloader').classList.toggle('hidden', !isDl);
-      document.getElementById('viewHistory').classList.toggle('hidden', isDl);
-      document.getElementById('navDownloader').className = isDl
-        ? 'tab-active flex-1 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition'
-        : 'flex-1 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-stone-400 flex items-center justify-center gap-2 transition';
-      document.getElementById('navHistory').className = !isDl
-        ? 'tab-active flex-1 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition'
-        : 'flex-1 py-2.5 rounded-xl border border-transparent text-xs font-semibold text-stone-400 flex items-center justify-center gap-2 transition';
-    }
-
-    renderHistory();
-  </script>
-</body>
-              </html>
-  
+          ${p.isNew ? '<span
