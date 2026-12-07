@@ -3,308 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f7f5ef" />
   <title>Mori v4.8.0 — Save anything, from anywhere.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
-
-    :root {
-      --bg: #f7f5ef;
-      --surface: #fdfcf9;
-      --surface-2: #efece4;
-      --text: #141311;
-      --muted: #6e6b63;
-      --border: #141311;
-      --border-soft: #d6d2c7;
-      --accent: #141311;
-      --accent-fg: #fdfcf9;
-      --accent-soft: #eae6dc;
-    }
-
-    [data-theme="dark"] {
-      --bg: #141311;
-      --surface: #1c1b18;
-      --surface-2: #25231f;
-      --text: #f4f1ea;
-      --muted: #9a958b;
-      --border: #3d3a33;
-      --border-soft: #2c2a24;
-      --accent: #f4f1ea;
-      --accent-fg: #141311;
-      --accent-soft: #282621;
-    }
-
-    [data-accent="emerald"] { --accent: #1b6b46; --accent-fg: #ffffff; --accent-soft: #dff2e8; }
-    [data-theme="dark"][data-accent="emerald"] { --accent: #7ed4a8; --accent-fg: #082919; --accent-soft: #173325; }
-
-    [data-accent="sage"] { --accent: #3d6346; --accent-fg: #ffffff; --accent-soft: #e3efe6; }
-    [data-theme="dark"][data-accent="sage"] { --accent: #9cc9a7; --accent-fg: #102616; --accent-soft: #1d2e21; }
-
-    [data-accent="maroon"] { --accent: #822638; --accent-fg: #ffffff; --accent-soft: #f7e1e5; }
-    [data-theme="dark"][data-accent="maroon"] { --accent: #f09aa9; --accent-fg: #330b13; --accent-soft: #381920; }
-
-    [data-accent="violet"] { --accent: #4c3b8c; --accent-fg: #ffffff; --accent-soft: #eae6fa; }
-    [data-theme="dark"][data-accent="violet"] { --accent: #bfb3f5; --accent-fg: #1b1240; --accent-soft: #261f42; }
-
-    [data-accent="cobalt"] { --accent: #1e568f; --accent-fg: #ffffff; --accent-soft: #e0eefc; }
-    [data-theme="dark"][data-accent="cobalt"] { --accent: #8ec2f7; --accent-fg: #09213b; --accent-soft: #162b42; }
-
-    [data-accent="amber"] { --accent: #8c4f19; --accent-fg: #ffffff; --accent-soft: #faebd9; }
-    [data-theme="dark"][data-accent="amber"] { --accent: #f5b982; --accent-fg: #361b04; --accent-soft: #3b2410; }
-
-    [data-accent="slate"] { --accent: #36495c; --accent-fg: #ffffff; --accent-soft: #e4ebf2; }
-    [data-theme="dark"][data-accent="slate"] { --accent: #a5bdd4; --accent-fg: #111d29; --accent-soft: #1e2933; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .mori-card { background-color: var(--surface); border: 1.5px solid var(--border); }
-    .mori-card-soft { background-color: var(--surface); border: 1px solid var(--border-soft); }
-    .mori-accent-bg { background-color: var(--accent); color: var(--accent-fg); }
-    .mori-accent-soft { background-color: var(--accent-soft); color: var(--accent); }
-    .mori-muted { color: var(--muted); }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-pop { animation: popIn 0.2s ease-out forwards; }
-
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    .skeleton {
-      background: linear-gradient(90deg, var(--surface-2) 25%, var(--border-soft) 50%, var(--surface-2) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    :root { --bg:#f7f5ef; --surface:#fdfcf9; --surface-2:#efece4; --text:#141311; --muted:#6e6b63; --border:#141311; --border-soft:#d6d2c7; --accent:#141311; --accent-fg:#fdfcf9; --accent-soft:#eae6dc; }
+    [data-theme="dark"] { --bg:#141311; --surface:#1c1b18; --surface-2:#25231f; --text:#f4f1ea; --muted:#9a958b; --border:#3d3a33; --border-soft:#2c2a24; --accent:#f4f1ea; --accent-fg:#141311; --accent-soft:#282621; }
+    [data-accent="emerald"] { --accent:#1b6b46; --accent-fg:#fff; --accent-soft:#dff2e8; }
+    [data-theme="dark"][data-accent="emerald"] { --accent:#7ed4a8; --accent-fg:#082919; --accent-soft:#173325; }
+    [data-accent="sage"] { --accent:#3d6346; --accent-fg:#fff; --accent-soft:#e3efe6; }
+    [data-theme="dark"][data-accent="sage"] { --accent:#9cc9a7; --accent-fg:#102616; --accent-soft:#1d2e21; }
+    [data-accent="maroon"] { --accent:#822638; --accent-fg:#fff; --accent-soft:#f7e1e5; }
+    [data-theme="dark"][data-accent="maroon"] { --accent:#f09aa9; --accent-fg:#330b13; --accent-soft:#381920; }
+    [data-accent="violet"] { --accent:#4c3b8c; --accent-fg:#fff; --accent-soft:#eae6fa; }
+    [data-theme="dark"][data-accent="violet"] { --accent:#bfb3f5; --accent-fg:#1b1240; --accent-soft:#261f42; }
+    [data-accent="cobalt"] { --accent:#1e568f; --accent-fg:#fff; --accent-soft:#e0eefc; }
+    [data-theme="dark"][data-accent="cobalt"] { --accent:#8ec2f7; --accent-fg:#09213b; --accent-soft:#162b42; }
+    [data-accent="amber"] { --accent:#8c4f19; --accent-fg:#fff; --accent-soft:#faebd9; }
+    [data-theme="dark"][data-accent="amber"] { --accent:#f5b982; --accent-fg:#361b04; --accent-soft:#3b2410; }
+    [data-accent="slate"] { --accent:#36495c; --accent-fg:#fff; --accent-soft:#e4ebf2; }
+    [data-theme="dark"][data-accent="slate"] { --accent:#a5bdd4; --accent-fg:#111d29; --accent-soft:#1e2933; }
+    body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',system-ui,sans-serif; transition:background .2s,color .2s; -webkit-tap-highlight-color:transparent; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .mori-card { background:var(--surface); border:1.5px solid var(--border); }
+    .mori-card-soft { background:var(--surface); border:1px solid var(--border-soft); }
+    .mori-accent-bg { background:var(--accent); color:var(--accent-fg); }
+    .mori-accent-soft { background:var(--accent-soft); color:var(--accent); }
+    .mori-muted { color:var(--muted); }
+    @keyframes popIn { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .animate-pop { animation:popIn .2s ease-out forwards; }
+    @keyframes shimmer { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+    .skeleton { background:linear-gradient(90deg,var(--surface-2) 25%,var(--border-soft) 50%,var(--surface-2) 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center pb-28 px-4 pt-4">
-
   <div class="w-full max-w-md space-y-4">
-    <!-- Top Header -->
     <header class="flex items-center justify-between pt-1">
-      <button type="button" onclick="toggleModal('appearanceModal')" aria-label="Appearance" class="w-10 h-10 rounded-xl mori-card-soft flex items-center justify-center active:scale-95 transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <button type="button" onclick="toggleModal('appearanceModal')" class="w-10 h-10 rounded-xl mori-card-soft flex items-center justify-center active:scale-95 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
-
       <span class="mono text-[10px] font-semibold px-2.5 py-1 rounded-md mori-accent-soft">v4.8.0</span>
-
-      <button type="button" onclick="toggleModal('historyModal')" aria-label="History" class="relative w-10 h-10 rounded-xl mori-card-soft flex items-center justify-center active:scale-95 transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+      <button type="button" onclick="toggleModal('historyModal')" class="relative w-10 h-10 rounded-xl mori-card-soft flex items-center justify-center active:scale-95 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
         <span id="historyDot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full mori-accent-bg"></span>
       </button>
     </header>
 
-    <!-- Brand Title -->
     <div class="pt-1 pb-1">
       <div class="flex items-center gap-2.5">
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
-          <polygon points="4,8 14,16 4,24" fill="currentColor"/>
-          <polygon points="15,15 26,6 26,13 15,22" fill="currentColor"/>
-          <polygon points="15,23 26,15 26,22 15,30" fill="currentColor" opacity="0.35"/>
-        </svg>
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none"><polygon points="4,8 14,16 4,24" fill="currentColor"/><polygon points="15,15 26,6 26,13 15,22" fill="currentColor"/><polygon points="15,23 26,15 26,22 15,30" fill="currentColor" opacity="0.35"/></svg>
         <h1 class="text-3xl font-extrabold tracking-tight">Mori</h1>
         <svg id="loadingSpinner" class="hidden w-5 h-5 animate-spin mori-muted ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
       </div>
       <p class="text-xs mori-muted mt-1">Save anything, from anywhere.</p>
     </div>
 
-    <!-- SKELETON LOADING CARD -->
     <div id="skeletonCard" class="hidden mori-card rounded-2xl p-3.5 space-y-3 animate-pop">
       <div class="w-full h-40 rounded-xl skeleton"></div>
       <div class="h-5 w-3/4 rounded-lg skeleton"></div>
-      <div class="space-y-2 pt-1">
-        <div class="h-11 w-full rounded-xl skeleton"></div>
-        <div class="h-11 w-full rounded-xl skeleton"></div>
-        <div class="h-11 w-full rounded-xl skeleton"></div>
-      </div>
+      <div class="space-y-2 pt-1"><div class="h-11 w-full rounded-xl skeleton"></div><div class="h-11 w-full rounded-xl skeleton"></div></div>
     </div>
 
-    <!-- ANALYZED RESULT CARD -->
     <section id="resultCard" class="hidden mori-card rounded-2xl overflow-hidden animate-pop">
       <div class="relative w-full h-44 bg-stone-900 overflow-hidden">
-        <img id="resCover" src="" alt="Thumbnail" class="w-full h-full object-cover" onerror="this.style.opacity='0'" />
+        <img id="resCover" src="" alt="" class="w-full h-full object-cover" onerror="this.style.opacity='0'" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-
-        <button type="button" onclick="resetToHome()" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-sm active:scale-90 transition">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-
+        <button type="button" onclick="resetToHome()" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-semibold">
-          <span id="resPlatformBadge" class="drop-shadow">✦ TikTok</span>
-          <span class="mono text-[11px] bg-black/55 px-2 py-0.5 rounded-md">HD</span>
+          <span id="resPlatformBadge">✦ TikTok</span><span class="mono text-[11px] bg-black/55 px-2 py-0.5 rounded-md">HD</span>
         </div>
       </div>
-
       <div class="p-3.5 space-y-3">
         <div id="titleDisplayRow" class="flex items-center justify-between gap-2">
           <p id="resTitleText" class="text-sm font-bold truncate flex-1">Video Title</p>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="startRename()" title="Rename" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center active:scale-95 transition">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-            </button>
-            <button type="button" onclick="copyCaption()" title="Copy" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center active:scale-95 transition">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            </button>
+            <button type="button" onclick="startRename()" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+            <button type="button" onclick="copyCaption()" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
           </div>
         </div>
-
         <div id="titleEditRow" class="hidden flex items-center gap-1.5">
           <input id="renameInput" type="text" class="flex-1 text-sm font-semibold px-2.5 py-1.5 rounded-lg mori-card bg-transparent focus:outline-none" />
-          <button type="button" onclick="confirmRename()" class="w-8 h-8 rounded-lg mori-accent-bg flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-          </button>
-          <button type="button" onclick="cancelRename()" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
+          <button type="button" onclick="confirmRename()" class="w-8 h-8 rounded-lg mori-accent-bg flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></button>
+          <button type="button" onclick="cancelRename()" class="w-8 h-8 rounded-lg mori-card-soft flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
-
         <div class="space-y-2 pt-0.5">
-          <button type="button" onclick="startDownload('hd')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft flex items-center justify-between active:scale-[0.99] transition">
-            <span class="text-xs font-semibold">Video · No watermark</span>
-            <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">1080p</span>
-          </button>
-
-          <button type="button" onclick="startDownload('sd')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft flex items-center justify-between active:scale-[0.99] transition">
-            <span class="text-xs font-semibold">Video</span>
-            <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">720p</span>
-          </button>
-
-          <button type="button" onclick="startDownload('audio')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft flex items-center justify-between active:scale-[0.99] transition">
-            <span class="text-xs font-semibold">Audio</span>
-            <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">MP3</span>
-          </button>
+          <button type="button" onclick="startDownload('hd')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft flex items-center justify-between active:scale-[0.99] transition"><span class="text-xs font-semibold">Video · No watermark</span><span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">1080p</span></button>
+          <button type="button" onclick="startDownload('sd')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft flex items-center justify-between active:scale-[0.99] transition"><span class="text-xs font-semibold">Video</span><span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">720p</span></button>
+          <button type="button" onclick="startDownload('audio')" class="w-full px-3.5 py-2.5 rounded-xl mori-card-soft flex items-center justify-between active:scale-[0.99] transition"><span class="text-xs font-semibold">Audio</span><span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md mori-accent-bg">MP3</span></button>
         </div>
       </div>
     </section>
 
-    <!-- MEDIA LINK INPUT BOX -->
     <section class="space-y-1.5">
       <label class="text-[11px] font-semibold mori-muted block">Media link</label>
       <div class="mori-card rounded-xl px-3 py-2.5 flex items-center gap-2">
-        <input
-          id="urlInput"
-          type="url"
-          oninput="onInputChange(this.value)"
-          placeholder="Paste link here..."
-          class="bg-transparent w-full text-sm focus:outline-none"
-        />
-        <button type="button" id="pasteInlineBtn" onclick="pasteFromClipboard()" title="Paste" class="p-1.5 rounded-lg mori-muted active:scale-90 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-        </button>
-        <button type="button" id="clearInlineBtn" onclick="resetToHome()" title="Clear" class="hidden p-1.5 rounded-lg mori-muted active:scale-90 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+        <input id="urlInput" type="url" oninput="onInputChange(this.value)" placeholder="Paste link here..." class="bg-transparent w-full text-sm focus:outline-none" />
+        <button type="button" onclick="pasteFromClipboard()" class="p-1.5 rounded-lg mori-muted shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button>
+        <button type="button" id="clearInlineBtn" onclick="resetToHome()" class="hidden p-1.5 rounded-lg mori-muted shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <p id="errorBanner" class="hidden text-xs text-rose-500 font-medium pt-1"></p>
     </section>
 
-    <!-- 18 SUPPORTED PLATFORMS GRID -->
     <section id="platformsSection" class="space-y-2 pt-1">
-      <div class="flex items-center justify-between">
-        <span class="text-[11px] font-semibold mori-muted">Supported platforms</span>
-        <span class="mono text-[10px] mori-muted">18 platforms</span>
-      </div>
+      <div class="flex items-center justify-between"><span class="text-[11px] font-semibold mori-muted">Supported platforms</span><span class="mono text-[10px] mori-muted">18 platforms</span></div>
       <div id="platformsGrid" class="grid grid-cols-2 gap-2"></div>
     </section>
   </div>
 
-  <!-- FLOATING TOAST -->
   <div id="toastBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md mori-accent-bg rounded-xl px-3.5 py-2.5 shadow-xl flex items-center gap-2.5 z-40 animate-pop">
-    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-    <div class="min-w-0 flex-1">
-      <p id="toastSub" class="text-[10px] opacity-80 leading-tight">Title updated</p>
-      <p id="toastMain" class="text-xs font-bold truncate">Mori_Media.mp4</p>
-    </div>
+    <div class="min-w-0 flex-1"><p id="toastSub" class="text-[10px] opacity-80">Info</p><p id="toastMain" class="text-xs font-bold truncate">Saved</p></div>
   </div>
 
-  <!-- ACTIVE DOWNLOADS DRAWER -->
   <div id="downloadsDrawer" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md mori-card rounded-2xl p-3.5 shadow-2xl z-40 space-y-2.5 animate-pop">
     <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="text-xs font-bold">Downloads</span>
-        <span id="activeCountPill" class="mono text-[10px] px-2 py-0.5 rounded-full mori-accent-soft font-semibold">0 active</span>
-      </div>
-      <button type="button" onclick="toggleDownloadsDrawer(false)" class="p-1 mori-muted">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
+      <div class="flex items-center gap-2"><span class="text-xs font-bold">Downloads</span><span id="activeCountPill" class="mono text-[10px] px-2 py-0.5 rounded-full mori-accent-soft font-semibold">0 active</span></div>
+      <button type="button" onclick="toggleDownloadsDrawer(false)" class="p-1 mori-muted">✕</button>
     </div>
-    <div id="downloadsQueueList" class="space-y-2 max-h-48 overflow-y-auto">
-      <p class="text-xs mori-muted text-center py-3">Belum ada unduhan aktif.</p>
-    </div>
+    <div id="downloadsQueueList" class="space-y-2 max-h-48 overflow-y-auto"><p class="text-xs mori-muted text-center py-3">Belum ada unduhan aktif.</p></div>
   </div>
 
-  <!-- BOTTOM NAVIGATION BAR -->
   <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md flex items-center justify-between gap-3 z-50">
-    <button type="button" onclick="toggleDownloadsDrawer()" aria-label="Downloads Queue" class="relative w-12 h-12 rounded-xl mori-card flex items-center justify-center shadow-lg active:scale-95 transition">
+    <button type="button" onclick="toggleDownloadsDrawer()" class="relative w-12 h-12 rounded-xl mori-card flex items-center justify-center shadow-lg active:scale-95 transition">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
       <span id="queueDot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
     </button>
-
-    <div id="centerStatusPill" class="hidden px-4 py-2.5 rounded-xl mori-accent-bg text-xs font-bold shadow-lg animate-pop">
-      Downloading...
-    </div>
-
+    <div id="centerStatusPill" class="hidden px-4 py-2.5 rounded-xl mori-accent-bg text-xs font-bold shadow-lg animate-pop">Downloading...</div>
     <div class="flex items-center gap-2">
-      <button type="button" onclick="pasteAndAnalyze()" title="Paste & Analyze" class="w-12 h-12 rounded-xl mori-card flex items-center justify-center shadow-lg active:scale-95 transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
-      </button>
-      <button type="button" onclick="analyzeLink()" title="Analyze Link" class="w-12 h-12 rounded-xl mori-accent-bg flex items-center justify-center shadow-lg active:scale-95 transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
-      </button>
+      <button type="button" onclick="pasteAndAnalyze()" class="w-12 h-12 rounded-xl mori-card flex items-center justify-center shadow-lg active:scale-95 transition"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></button>
+      <button type="button" onclick="analyzeLink()" class="w-12 h-12 rounded-xl mori-accent-bg flex items-center justify-center shadow-lg active:scale-95 transition"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg></button>
     </div>
   </div>
 
-  <!-- MODAL 1: APPEARANCE & 8 MATERIAL YOU PALETTES -->
-  <div id="appearanceModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-end justify-center p-4">
+  <div id="appearanceModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end justify-center p-4">
     <div class="w-full max-w-md mori-card rounded-3xl p-5 space-y-5 animate-pop">
       <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[11px] font-semibold mori-muted">Appearance</span>
-          <h3 class="text-lg font-extrabold">8 color palettes, Material You style.</h3>
-        </div>
-        <button type="button" onclick="toggleModal('appearanceModal')" class="w-8 h-8 rounded-full mori-card-soft flex items-center justify-center">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+        <div><span class="text-[11px] font-semibold mori-muted">Appearance</span><h3 class="text-lg font-extrabold">8 color palettes, Material You style.</h3></div>
+        <button type="button" onclick="toggleModal('appearanceModal')" class="w-8 h-8 rounded-full mori-card-soft flex items-center justify-center">✕</button>
       </div>
-
       <div class="flex items-center justify-between gap-2 py-1">
-        <button type="button" onclick="setAccent('mono')" class="w-8 h-8 rounded-full border-2 border-stone-400 bg-[#141311] active:scale-90 transition"></button>
-        <button type="button" onclick="setAccent('emerald')" class="w-8 h-8 rounded-full bg-[#1b6b46] active:scale-90 transition"></button>
-        <button type="button" onclick="setAccent('sage')" class="w-8 h-8 rounded-full bg-[#527a5b] active:scale-90 transition"></button>
-        <button type="button" onclick="setAccent('maroon')" class="w-8 h-8 rounded-full bg-[#822638] active:scale-90 transition"></button>
-        <button type="button" onclick="setAccent('violet')" class="w-8 h-8 rounded-full bg-[#4c3b8c] active:scale-90 transition"></button>
-        <button type="button" onclick="setAccent('cobalt')" class="w-8 h-8 rounded-full bg-[#1e568f] active:scale-90 transition"></button>
-        <button type="button" onclick="setAccent('amber')" class="w-8 h-8 rounded-full bg-[#a86222] active:scale-90 transition"></button>
-        <button type="button" onclick="setAccent('slate')" class="w-8 h-8 rounded-full bg-[#475d73] active:scale-90 transition"></button>
+        <button type="button" onclick="setAccent('mono')" class="w-8 h-8 rounded-full border-2 border-stone-400 bg-[#141311]"></button>
+        <button type="button" onclick="setAccent('emerald')" class="w-8 h-8 rounded-full bg-[#1b6b46]"></button>
+        <button type="button" onclick="setAccent('sage')" class="w-8 h-8 rounded-full bg-[#527a5b]"></button>
+        <button type="button" onclick="setAccent('maroon')" class="w-8 h-8 rounded-full bg-[#822638]"></button>
+        <button type="button" onclick="setAccent('violet')" class="w-8 h-8 rounded-full bg-[#4c3b8c]"></button>
+        <button type="button" onclick="setAccent('cobalt')" class="w-8 h-8 rounded-full bg-[#1e568f]"></button>
+        <button type="button" onclick="setAccent('amber')" class="w-8 h-8 rounded-full bg-[#a86222]"></button>
+        <button type="button" onclick="setAccent('slate')" class="w-8 h-8 rounded-full bg-[#475d73]"></button>
       </div>
-
-      <div class="flex items-center justify-center gap-2 pt-1">
-        <button type="button" id="btnLight" onclick="setTheme('light')" class="flex-1 py-2.5 rounded-full mori-accent-bg text-xs font-bold transition">☀️ Light</button>
-        <button type="button" id="btnDark" onclick="setTheme('dark')" class="flex-1 py-2.5 rounded-full mori-card-soft text-xs font-bold transition">🌙 Dark</button>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" id="btnLight" onclick="setTheme('light')" class="flex-1 py-2.5 rounded-full mori-accent-bg text-xs font-bold">☀️ Light</button>
+        <button type="button" id="btnDark" onclick="setTheme('dark')" class="flex-1 py-2.5 rounded-full mori-card-soft text-xs font-bold">🌙 Dark</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: HISTORY LIST -->
-  <div id="historyModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-end justify-center p-4">
+  <div id="historyModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end justify-center p-4">
     <div class="w-full max-w-md mori-card rounded-3xl p-5 space-y-4 max-h-[80vh] flex flex-col animate-pop">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-extrabold">History</h3>
-          <p class="text-[11px] mori-muted">Tap item untuk memuat ulang link</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="clearHistory()" class="text-xs font-semibold text-rose-500 px-2 py-1">Clear</button>
-          <button type="button" onclick="toggleModal('historyModal')" class="w-8 h-8 rounded-full mori-card-soft flex items-center justify-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></s
+        <div><h3 class="text-base font-extrabold">History</h3><p class="text-[11px] mori-muted">Tap item untuk memuat ulang link</p></div>
+        <div class="flex items-center gap-2"><button type="button" onclick="clearHistory()" class="text-xs font-semibold text-rose-500 px-2 py-1">Clear</button><button type="button" onclick="toggleModal('historyModal')" class="w-8 h-8 rounded-full mori-card-soft flex items-center justify-center">✕</button></div>
+      </div>
+      <div id="historyContainer" class="space-y-2 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <script>
+    const PLATFORMS = [{name:'TikTok',tag:'HD'},{name:'Instagram',tag:'HD'},{name:'YouTube',tag:''},{name:'Twitter',tag:''},{name:'Spotify',tag:''},{name:'Bilibili',tag:''},{name:'Douyin',tag:''},{name:'RedNote',tag:''},{name:'Threads',tag:''},{name:'Pinterest',tag:''},{name:'Apple Music',tag:''},{name:'Facebook',tag:''},{name:'Bandcamp',tag:''},{name:'Pixiv',tag:''},{name:'Reddit',tag:''},{name:'TeraBox',tag:''},{name:'SoundCloud',tag:'New'},{name:'Weibo',tag:'New'}];
+    let currentMedia = null, customFileName = '', downloadQueue = [];
+
+    function renderPlatforms() {
+      document.getElementById('platformsGrid').innerHTML = PLATFORMS.map(p => `<div class="mori-card-soft rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-xs font-semibold truncate">• ${p.name}</span>${p.tag ? `<span class="mono text-[9px] font-bold px-1.5 py-0.5 rounded mori-accent-bg">${p.tag}</span>` : ''}</div>`).join('');
+    }
+    function onInputChange(v) { document.getElementById('clearInlineBtn').classList.toggle('hidden', !v.trim()); }
+    async function pasteFromClipboard() {
+      try { const t = await navigator.clipboard.readText(); document.getElementById('urlInput').value = t; onInputChange(t); }
+      catch (e) { showToast('Clipboard', 'Tempel manual di kotak link'); }
+    }
+    async function pasteAndAnalyze() { await pasteFromClipboard(); if (document.getElementById('urlInput').value.trim()) analyzeLink(); }
+    function resetToHome() {
+      document.getElementById('urlInput').value = ''; onInputChange('');
+      ['resultCard','skeletonCard','errorBanner'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('platformsSection').classList.remove('hidden'); currentMedia = null;
+    }
+
+    async function tryClientFetch(rawUrl) {
+      const cleanUrl = rawUrl.split('?')[0];
+      const nodes = ['https://cobalt-api.kwiatekmiki.com/', 'https://cobalt.canine.tools/', 'https://api.cobalt.tools/'];
+      for (const node of nodes) {
+        try {
+          const r = await fetch(node, { method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body:JSON.stringify({url:cleanUrl, videoQuality:'1080'}) });
+          const j = await r.json();
+          if (j && j.url) return { success:true, platform:rawUrl.includes('instagram.com')?'Instagram':'Media', title:j.filename?j.filename.replace(/\.[^/.]+$/,''):'Instagram_Media', cover:'', hdUrl:j.url, sdUrl:j.url, audioUrl:j.url };
+          if (j && j.picker && j.picker.length) return { success:true, platform:'Instagram', title:'Instagram_Carousel', cover:j.picker[0].thumb||'', hdUrl:j.picker[0].url, sdUrl:j.picker[0].url, audioUrl:j.audio||j.picker[0].url };
+        } catch (e) {}
+      }
+      return null;
+    }
+    async function analyzeLink() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) return showToast('Input kosong', 'Tempel link video terlebih dahulu');
+      ['errorBanner','platformsSection','resultCard'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['skeletonCard','loadingSpinner'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+      try {
+        let data = null;
+        try { const r = await fetch(`/api/download?url=${encodeURIComponent(url)}`); const sj = await r.json(); if (r.ok && sj.success) data = sj; } catch (e) {}
+        if (!data) data = await tryClientFetch(url);
+        if (!data || !data.success) throw new Error('Gagal mengambil media. Pastikan akun publik dan coba lagi.');
+        currentMedia = { ...data, sourceUrl: url };
+        customFileName = (data.title || 'Mori_Media').replace(/[^a-zA-Z0-9 _-]/g, '').trim().slice(0, 45) || 'Mori_Media';
+        document.getElementById('resTitleText').textContent = customFileName;
+        document.getElementById('resPlatformBadge').textContent = `✦ ${data.platform || 'Media'}`;
+        document.getElementById('resCover').src = data.cover || '';
+        document.getElementById('skeletonCard').classList.add('hidden');
+        document.getElementById('resultCard').classList.remove('hidden');
+        saveHistory(currentMedia);
+      } catch (err) {
+        document.getElementById('skeletonCard').classList.add('hidden');
+        document.getElementById('platformsSection').classList.remove('hidden');
+        const el = document.getElementById('errorBanner'); el.textContent = err.message; el.classList.remove('hidden');
+      } finally { document.getElementById('loadingSpinner').classList.add('hidden'); }
+    }
+
+    function startRename() { document.getElementById('titleDisplayRow').classList.add('hidden'); document.getElementById('titleEditRow').classList.remove('hidden'); const i = document.getElementById('renameInput'); i.value = customFileName; i.focus(); }
+    function confirmRename() { const v = document.getElementById('renameInput').value.trim(); if (v) { customFileName = v.replace(/[^a-zA-Z0-9 _-]/g,'').trim()||customFileName; document.getElementById('resTitleText').textContent = customFileName; showToast('Title updated', `${customFileName}.mp4`); } cancelRename(); }
+    function cancelRename() { document.getElementById('titleEditRow').classList.add('hidden'); document.getElementById('titleDisplayRow').classList.remove('hidden'); }
+    function copyCaption() { navigator.clipboard.writeText(customFileName); showToast('Copied', customFileName); }
+
+    async function startDownload(q) {
+      if (!currentMedia) return;
+      const ext = q === 'audio' ? 'mp3' : 'mp4', fileName = `${customFileName}.${ext}`;
+      const targetUrl = q === 'audio' ? (currentMedia.audioUrl || currentMedia.hdUrl) : q === 'sd' ? (currentMedia.sdUrl || currentMedia.hdUrl) : currentMedia.hdUrl;
+      const item = { name: fileName, platform: currentMedia.platform || 'Media', progress: 35, status: 'downloading' };
+      downloadQueue.unshift(item); renderQueue();
+      document.getElementById('centerStatusPill').classList.remove('hidden');
+      document.getElementById('queueDot').classList.remove('hidden');
+      try {
+        const res = await fetch(targetUrl), blob = await res.blob(), blobUrl = URL.createObjectURL(blob);
+        item.progress = 100; item.status = 'Saved'; renderQueue();
+        const a = document.createElement('a'); a.href = blobUrl; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000); showToast('Saved to device', fileName);
+      } catch (e) { item.progress = 100; item.status = 'Opened'; renderQueue(); window.open(targetUrl, '_blank'); }
+      finally { setTimeout(() => document.getElementById('centerStatusPill').classList.add('hidden'), 1200); }
+    }
+
+    function renderQueue() {
+      document.getElementById('activeCountPill').textContent = `${downloadQueue.filter(i => i.status === 'downloading').length} active`;
+      if (downloadQueue.length) document.getElementById('downloadsQueueList').innerHTML = downloadQueue.map(i => `<div class="mori-card-soft rounded-xl p-2.5 space-y-1.5"><div class="flex justify-between text-xs"><span class="font-bold truncate pr-2">${i.platform} · ${i.name}</span><span class="mono text-[10px] mori-muted">${i.status}</span></div><div class="w-full h-1.5 rounded-full bg-stone-300/30 overflow-hidden"><div class="h-full mori-accent-bg" style="width:${i.progress}%"></div></div></div>`).join('');
+    }
+    function toggleDownloadsDrawer(f) { const el = document.getElementById('downloadsDrawer'); typeof f === 'boolean' ? el.classList.toggle('hidden', !f) : el.classList.toggle('hidden'); }
+    function showToast(s, m) { const t = document.getElementById('toastBanner'); document.getElementById('toastSub').textContent = s; document.getElementById('toastMain').textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
+    function toggleModal(id) { document.getElementById(id).classList.toggle('hidden'); if (id === 'historyModal') renderHistory(); }
+    function setAccent(a) { document.documentElement.setAttribute('data-accent', a); localStorage.setItem('mori_accent', a); }
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t); localStorage.setItem('mori_theme', t);
+      document.getElementById('btnLight').className = `flex-1 py-2.5 rounded-full text-xs font-bold ${t==='light'?'mori-accent-bg':'mori-card-soft'}`;
+      document.getElementById('btnDark').className = `flex-1 py-2.5 rounded-full text-xs font-bold ${t==='dark'?'mori-accent-bg':'mori-card-soft'}`;
+    }
+    function saveHistory(it) {
+      const h = JSON.parse(localStorage.getItem('mori_v48_history') || '[]');
+      localStorage.setItem('mori_v48_history', JSON.stringify([{title:it.title,platform:it.platform,url:it.sourceUrl},...h.filter(x=>x.url!==it.sourceUrl)].slice(0,20)));
+      document.getElementById('historyDot').classList.remove('hidden');
+    }
+    function renderHistory() {
+      const h = JSON.parse(localStorage.getItem('mori_v48_history') || '[]');
+      document.getElementById('historyContainer').innerHTML = h.length ? h.map(x => `<div onclick="loadFromHistory('${x.url}')" class="mori-card-soft rounded-xl p-3 cursor-pointer"><span class="mono text-[10px] font-bold mori-muted uppercase">${x.platform||'Media'}</span><p class="text-xs font-bold truncate mt-0.5">${x.title||x.url}</p></div>`).join('') : '<p class="text-xs mori-muted text-center py-6">Riwayat masih kosong.</p>';
+    }
+    function loadFromHistory(u) { toggleModal('historyModal'); document.getElementById('urlInput').value = u; onInputChange(u); analyzeLink(); }
+    function clearHistory() { localStorage.removeItem('mori_v48_history'); document.getElementById('historyDot').classList.add('hidden'); renderHistory(); }
+
+    setTheme(localStorage.getItem('mori_theme') || 'light');
+    setAccent(localStorage.getItem('mori_accent') || 'mono');
+    renderPlatforms();
+    if (JSON.parse(localStorage.getItem('mori_v48_history') || '[]').length) document.getElementById('historyDot').classList.remove('hidden');
+  </script>
+</body>
+</html>
